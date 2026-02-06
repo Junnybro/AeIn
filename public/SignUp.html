@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>회원가입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/SignUp.css" />
+<script>
+  // 페이지 로드 시 즉시 localStorage 초기화 (로그아웃 상태로 시작)
+  // 서버 시작 시 항상 로그아웃 상태로 시작하도록 함
+  (function() {
+    localStorage.removeItem('hina_user');
+    console.log('로그인 상태 초기화 완료 (로그아웃 상태)');
+    
+    // 서버에 초기화 요청 전송 (선택사항)
+    fetch('/api/reset-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    }).catch(err => {
+      // 서버가 아직 시작되지 않았을 수 있으므로 오류는 무시
+      console.log('세션 초기화 API 호출 실패 (무시됨)');
+    });
+  })();
+</script>
+<script defer src="js/SignUp.js"></script>
+</head>
+<body>
+<div class="form">
+<div class="logo-subtitle">
+</div>
+<h2 class="app-name">
+  <span class="pink">A</span><span class="purple">e</span><span class="pink">I</span><span class="purple">n</span>
+</h2>
+<input id="nickname" placeholder="닉네임" />
+<div class="radio-group">
+  <label>성별:</label>
+  <div class="radio-options">
+    <label class="radio-label">
+      <input type="radio" name="gender" value="남자" />
+      <span>남자</span>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="gender" value="여자" />
+      <span>여자</span>
+    </label>
+  </div>
+</div>
+<div class="radio-group">
+  <label>나이:</label>
+  <div class="radio-options">
+    <label class="radio-label">
+      <input type="radio" name="age" value="10대" />
+      <span>10대</span>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="age" value="20대" />
+      <span>20대</span>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="age" value="30대" />
+      <span>30대</span>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="age" value="40대" />
+      <span>40대</span>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="age" value="50대 이상" />
+      <span>50대 이상</span>
+    </label>
+  </div>
+</div>
+<input id="password" type="password" placeholder="비밀번호" />
+<button id="signBtn">가입하기</button>
+<a href="login.html">로그인</a>
+</div>
+</body>
+</html>
+

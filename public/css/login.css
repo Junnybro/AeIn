@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, #f5c8e8 0%, #d4a5f0 100%);
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.form {
+  width: 350px;
+  padding: 40px 30px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+
+.logo-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.top-text {
+  font-size: 28px;
+  color: #6b5b95;
+  margin: 0;
+  position: relative;
+  top: 60px;
+  right: 60px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.app-name {
+  font-family: 'Alegreya', serif;
+  font-size: 120px;
+  text-align: center;
+  /* margin: 0 0 30px 0; */
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.app-name span {
+  margin-right: 4px;
+}
+
+.app-name .pink {
+  color: #FF1493;
+}
+
+.app-name .purple {
+  color: #6b46c1;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  font-size: 16px;
+  background: #ffffff;
+  color: #333;
+  transition: all 0.3s ease;
+  outline: none;
+  text-align: left;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+input:focus {
+  background: #fff;
+  border-color: #6b46c1;
+  box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+}
+
+input::placeholder {
+  color: #6b5b95;
+  text-align: left;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #6b46c1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-align: center;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+button:hover {
+  background: #5b3aa1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 70, 193, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+a {
+  text-align: center;
+  display: block;
+  color: #6b5b95;
+  margin-top: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+a:hover {
+  color: #5b3aa1;
+  text-decoration: underline;
+}
+
+.logo-subtitle .heart {
+  color: #FF1493;
+  font-size: 28px;
+  transition: transform 0.3s ease, color 0.3s ease;
+  display: inline-block;
+  position: relative;
+  top: 60px;
+  right: 63.5px;
+  margin-left: 4px;
+}
+
+.logo-subtitle .heart:hover {
+  transform: scale(1.2);
+  color: #FF69B4;
+}
+

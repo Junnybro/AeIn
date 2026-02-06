@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>로그인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css" />
+<script>
+  // 페이지 로드 시 즉시 localStorage 초기화 (로그아웃 상태로 시작)
+  // 서버 시작 시 항상 로그아웃 상태로 시작하도록 함
+  (function() {
+    localStorage.removeItem('hina_user');
+    console.log('로그인 상태 초기화 완료 (로그아웃 상태)');
+    
+    // 서버에 초기화 요청 전송 (선택사항)
+    fetch('/api/reset-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    }).catch(err => {
+      // 서버가 아직 시작되지 않았을 수 있으므로 오류는 무시
+      console.log('세션 초기화 API 호출 실패 (무시됨)');
+    });
+  })();
+</script>
+<script defer src="js/login.js"></script>
+</head>
+<body>
+<div class="form">
+<h2>AeIn</h2>
+<input id="nickname" placeholder="닉네임" />
+<input id="password" type="password" placeholder="비밀번호" />
+<button id="loginBtn">로그인</button>
+<a href="SignUp.html">회원가입</a>
+</div>
+</body>
+</html>
+

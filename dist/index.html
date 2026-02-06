@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveAI — Cubism4 (Web)</title>
+
+  <!-- Live2D Core (절대 public/ 경로 사용해야 함) -->
+  <script src="/Core/live2dcubismcore.min.js" defer></script>
+
+  <!-- CSS -->
+  <script type="module" crossorigin src="/assets/main-B33VWRKA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/style-NjKWkiWO.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="app-title">LoveAI — Cubism4 (Web)</div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div id="sdkstatus" class="sdk-status">Loading...</div>
+      <button id="logoutBtn"
+        style="padding: 4px 12px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">
+        로그아웃
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="panel panel-left">
+      <div class="live2d-header">
+        <span id="status">Loading...</span>
+      </div>
+      <canvas id="canvas"></canvas>
+    </section>
+
+    <section class="panel panel-right">
+      <div class="chat-window">
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="prompt" placeholder="메시지를 입력하세요…" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vite 엔트리: 절대 이렇게 유지해야 함 -->
+
+  <!-- logout -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async function () {
+          try {
+            await fetch('http://localhost:3000/api/logout', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' }
+            });
+            localStorage.removeItem('hina_user');
+            window.location.href = 'http://localhost:3000/login.html';
+          } catch (err) {
+            localStorage.removeItem('hina_user');
+            window.location.href = 'http://localhost:3000/login.html';
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

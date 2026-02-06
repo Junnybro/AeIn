@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>LLM Chat Demo</title>
+</head>
+<body>
+  <h1>LLM Chat Demo (FastAPI + Web UI)</h1>
+
+  <div>
+    <input id="user-input" type="text" placeholder="질문을 입력하세요" style="width: 300px;">
+    <button onclick="sendMessage()">전송</button>
+  </div>
+
+  <h3>응답</h3>
+  <pre id="response-box"></pre>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById('user-input');
+      const text = input.value;
+
+      if (!text) {
+        alert("질문을 입력하세요");
+        return;
+      }
+
+      // FastAPI 서버로 POST 요청
+      const res = await fetch("http://192.168.0.89:8000/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: text }),
+      });
+
+      if (!res.ok) {
+        document.getElementById('response-box').innerText =
+          "서버 오류: " + res.status;
+        return;
+      }
+
+      const data = await res.json();   // { reply: "..." }
+      document.getElementById('response-box').innerText = data.reply;
+    }
+  </script>
+</body>
+</html>

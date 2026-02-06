@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- <script>
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("hina_user");
+      localStorage.removeItem("chat_session_id");
+      window.location.href = "/login.html";
+    });
+  </script> -->
+  <script>
+    const user = localStorage.getItem("hina_user");
+    if (!user) {
+      window.location.href = "/login.html";
+    }
+  </script>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeIn</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Live2D Core (절대 public/ 경로 사용해야 함) -->
+  <script src="/Core/live2dcubismcore.min.js" defer></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="app-title">
+      <span class="pink">A</span><span class="purple">e</span><span class="pink">I</span><span class="purple">n</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div id="sdkstatus" class="sdk-status" style="display: none;">Loading...</div>
+      <button id="logoutBtn"
+        style="padding: 4px 12px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">
+        로그아웃
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="panel panel-left">
+      <div class="live2d-header">
+        <span id="status">Loading...</span>
+      </div>
+      <canvas id="canvas"></canvas>
+    </section>
+
+    <section class="panel panel-right">
+      <div class="chat-window">
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="prompt" placeholder="메시지를 입력하세요…" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vite 엔트리: 절대 이렇게 유지해야 함 -->
+  <script type="module" src="/src/main.ts"></script>
+
+  <!-- 로그아웃 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (!logoutBtn) return;
+  
+        logoutBtn.addEventListener('click', function () {
+        // 저장된 유저 정보 & 세션 ID 제거
+        localStorage.removeItem('hina_user');
+        localStorage.removeItem('chat_session_id');
+  
+        // 로그인 페이지로 이동
+        window.location.href = '/login.html';
+      });
+    });
+  </script>
+
+</body>
+</html>

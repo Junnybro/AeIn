@@ -1,0 +1,239 @@
+html, body {
+  height: 100%;
+}
+
+.app-main {
+  height: calc(100vh - 40px);  /* 기존 유지 */
+  min-height: 0;              /* 🔥 flex overflow 방지 */
+}
+
+.panel-left, .panel-right {
+  min-height: 0;              /* 🔥 자식 flex 아이템 height 계산되도록 */
+}
+
+/* ================== 기본 ================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, Apple SD Gothic Neo, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* ================== 헤더 ================== */
+.app-header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: #020617;
+  border-bottom: 1px solid #111827;
+  font-size: 12px;
+}
+
+.app-title {
+  font-family: 'Alegreya', serif;
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.app-title span {
+  margin-right: 0px;
+}
+
+.app-title .pink {
+  color: #FF1493;
+}
+
+.app-title .purple {
+  color: #6b46c1;
+}
+
+.sdk-status {
+  display: none !important;
+}
+
+/* ================== 패널 공통 ================== */
+.panel {
+  background: #020617;
+  border-radius: 12px;
+  border: 1px solid #111827;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+}
+
+/* ================== 메인 레이아웃: 좌/우 ================== */
+.app-main {
+  display: flex;
+  height: calc(100vh - 40px);
+  padding: 8px;
+  gap: 8px;
+}
+
+/* 좌측 Live2D 패널 */
+.panel-left {
+  flex: 2;
+  padding: 0; /* 배경이 전체에 보이도록 패딩 제거 */
+  /* background-image: url('/Resources/back_class_normal.png'); */
+  background-image: url('/Resources/back_class_normal1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f0f0f0; /* 배경 이미지 로딩 전 기본 색상 */
+  /* ===== 배경-캐릭터 렌더링 차이로 인한 잔상 방지 ===== */
+  /* CSS 배경과 WebGL 캔버스의 합성 최적화 */
+  contain: layout style paint; /* 레이아웃 격리로 렌더링 최적화 */
+  transform: translateZ(0); /* GPU 가속 (배경 레이어) */
+  backface-visibility: hidden; /* 뒷면 렌더링 방지 */
+  position: relative; /* .live2d-header의 absolute 위치 기준점 */
+}
+
+/* 우측 채팅 패널 */
+.panel-right {
+  flex: 0.8;
+  min-width: 300px; /* 최소 너비 보장 */
+}
+
+.live2d-header {
+  font-size: 12px;
+  padding: 6px;
+  background: rgba(2, 6, 23, 0.7); /* 반투명 배경으로 가독성 유지 */
+  border-radius: 0 0 8px 8px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease-out;
+  /* position: absolute로 설정하여 레이아웃에 영향을 주지 않도록 함 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none; /* 클릭 이벤트를 캔버스로 전달 */
+}
+
+/* Status 메시지 스타일 */
+#status {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease-out;
+}
+
+/* 캔버스 크기가 패널 전체를 채우도록 */
+#canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent; /* 투명 배경으로 CSS 배경이 보이도록 */
+  position: relative;
+  /* ===== 배경-캐릭터 렌더링 차이로 인한 잔상 방지 ===== */
+  /* CSS 배경과 WebGL 캔버스의 합성 레이어 문제 해결 */
+  isolation: isolate; /* 새로운 스태킹 컨텍스트 생성하여 레이어 분리 */
+  mix-blend-mode: normal; /* 블렌딩 모드 명시적 설정 */
+  /* 레이어 분리 최소화 (잔상 방지) */
+  will-change: auto; /* 레이어 분리 방지 */
+  /* transform 제거: translateZ(0)는 별도 합성 레이어를 생성하여 잔상 유발 가능 */
+  /* backface-visibility: hidden 제거: 불필요한 레이어 분리 방지 */
+  /* 이미지 렌더링 최적화 */
+  image-rendering: auto; /* 브라우저 최적화 사용 */
+}
+
+/* ================== 채팅창 ================== */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0; /* 🔥 flex overflow 방지 */
+  overflow: hidden; /* 🔥 채팅창이 화면 밖으로 나가지 않도록 */
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #020617;
+  border: 1px solid #111827;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 0; /* 🔥 flex overflow 방지 */
+  scroll-behavior: smooth; /* 부드러운 스크롤 */
+}
+
+/* 스크롤바 스타일링 */
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* 채팅 메시지 */
+.msg {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-width: 90%;
+}
+
+.msg.user { 
+  background: #1e293b; 
+  margin-left: auto; 
+}
+
+.msg.bot { 
+  background: #0f172a; 
+  border: 1px solid #111827; 
+}
+
+/* 입력폼 */
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  background: #020617;
+  border: 1px solid #374151;
+  color: #fff;
+}
+
+.chat-form button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1d4ed8;
+  border: 1px solid #3b82f6;
+  color: #fff;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
